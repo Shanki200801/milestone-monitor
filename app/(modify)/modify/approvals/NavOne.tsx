@@ -3,7 +3,7 @@
 import Image from "next/image";
 import logoImg from "../../../../public/logo.webp";
 import { Urbanist } from "next/font/google";
-import { createClientComponentClient } from "@supabase/auth-helpers-nextjs";
+import { createClientComponentClient } from "@/lib/supabase/client";
 import { useRouter } from "next/navigation";
 
 const bodyText = Urbanist({

@@ -1,10 +1,6 @@
 "use server";
-import {
-  createClientComponentClient,
-  createServerComponentClient,
-} from "@supabase/auth-helpers-nextjs";
+import { createServerComponentClient } from "@/lib/supabase/server";
 import { createClient } from "@supabase/supabase-js";
-import { cookies } from "next/headers";
 import Image from "next/image";
 //TODO: Test all the functions in this file
 
@@ -17,7 +13,19 @@ export const addStaff = async (
   email: string,
   password: string
 ) => {
-  //NOTE: sqiggly line can be ignored here, idk how to fix
+  // Server actions are public endpoints: only an authenticated HoD may create staff.
+  const caller = await createServerComponentClient();
+  const {
+    data: { user: callerUser },
+  } = await caller.auth.getUser();
+  if (!callerUser?.email) throw new Error("Unauthorized");
+  const { data: callerRow } = await caller
+    .from("faculty")
+    .select("faculty_role")
+    .eq("faculty_email", callerUser.email)
+    .maybeSingle();
+  if (callerRow?.faculty_role !== "hod") throw new Error("Forbidden");
+
   const supaAdmin = createClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL as string,
     process.env.SERVICE_ROLE as string
@@ -33,7 +41,7 @@ export const addStaff = async (
     console.log("Error from create user: ", e.message);
     return null;
   }
-  const supabase = createServerComponentClient({ cookies });
+  const supabase = await createServerComponentClient();
 
   const { data, error } = await supabase
     .from("faculty")
@@ -54,7 +62,7 @@ export const addStaff = async (
 
 //the below function should be called on first login of the user by maybe checking if pw is default pw
 export const updateStaffPW = async (password: string) => {
-  const supabase = createServerComponentClient({ cookies });
+  const supabase = await createServerComponentClient();
 
   const { data, error } = await supabase.auth.updateUser({
     password: password,
@@ -66,7 +74,7 @@ export const updateStaffPW = async (password: string) => {
 };
 
 export const updateStaffName = async (name: string) => {
-  const supabase = createServerComponentClient({ cookies });
+  const supabase = await createServerComponentClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();
@@ -84,7 +92,7 @@ export const updateStaffName = async (name: string) => {
 };
 
 export const updateStaffPhoneNumber = async (phNo: string) => {
-  const supabase = createServerComponentClient({ cookies });
+  const supabase = await createServerComponentClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();
@@ -102,7 +110,7 @@ export const updateStaffPhoneNumber = async (phNo: string) => {
 };
 
 export const updateStaffLinkedInURL = async (url: string) => {
-  const supabase = createServerComponentClient({ cookies });
+  const supabase = await createServerComponentClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();
@@ -120,7 +128,7 @@ export const updateStaffLinkedInURL = async (url: string) => {
 };
 
 export const updateStaffGoogleScholar = async (google_scholar: string) => {
-  const supabase = createServerComponentClient({ cookies });
+  const supabase = await createServerComponentClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();
@@ -147,7 +155,7 @@ export const addConference = async (
   proceeding_fp: string,
   certificate: string
 ) => {
-  const supabase = createServerComponentClient({ cookies });
+  const supabase = await createServerComponentClient();
   const { data, error } = await supabase
     .from("conferences")
     .insert([
@@ -174,7 +182,7 @@ export const addWorkshops = async (
   number_of_days: number,
   organized_by: string
 ) => {
-  const supabase = createServerComponentClient({ cookies });
+  const supabase = await createServerComponentClient();
   const { data, error } = await supabase
     .from("fdp_workshop_refresher_course")
     .insert([
@@ -201,7 +209,7 @@ export const addJournals = async (
   link: string,
   upload_image: string
 ) => {
-  const supabase = createServerComponentClient({ cookies });
+  const supabase = await createServerComponentClient();
   const { data, error } = await supabase
     .from("journal_publications")
     .insert([
@@ -234,7 +242,7 @@ export const addJournals = async (
 //   link: string,
 //   upload_image: string
 // ) => {
-//   const supabase = createServerComponentClient({ cookies });
+//   const supabase = await createServerComponentClient();
 //   console.log("add journal called. supabase created");
 //   const { data, error } = await supabase
 //     .from("journal_publications")
@@ -268,7 +276,7 @@ export const addPatent = async (
   patent_link: string,
   image: string
 ) => {
-  const supabase = createServerComponentClient({ cookies });
+  const supabase = await createServerComponentClient();
   const { data, error } = await supabase.from("patents").insert([
     {
       faculty_id: faculty_id,
@@ -290,7 +298,7 @@ export const updateUserWhenLoggedIn = async (
   name: string,
   phone: string
 ) => {
-  const supabase = createServerComponentClient({ cookies });
+  const supabase = await createServerComponentClient();
   const { error } = await supabase
     .from("faculty")
     .update({ faculty_name: name, faculty_phone: phone })
@@ -304,7 +312,7 @@ export const updateUserPhone = async (
   email: string | undefined,
   phone: string
 ) => {
-  const supabase = createServerComponentClient({ cookies });
+  const supabase = await createServerComponentClient();
   const { error } = await supabase
     .from("faculty")
     .update({ faculty_phone: phone })
@@ -336,7 +344,7 @@ export const getDataForReport = async (
     Workshops: "fdp_workshop_refresher_course",
     Journals: "journal_publications",
   };
-  const supabase = createServerComponentClient({ cookies });
+  const supabase = await createServerComponentClient();
   // console.log("Control inside getDataForReport");
   const { data: conference, error: e_conf } = await supabase
     .from("conferences")
@@ -499,7 +507,7 @@ export const getDataForReport = async (
 };
 
 export const fetchData = async (tableName: string, email: string) => {
-  const supabase = createServerComponentClient({ cookies });
+  const supabase = await createServerComponentClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();
@@ -530,7 +538,7 @@ export const updateConf = async (
   id: number,
   is_verified: string
 ) => {
-  const supabase = createServerComponentClient({ cookies });
+  const supabase = await createServerComponentClient();
 
   if (is_verified.toLowerCase() == "pending") {
     const { error } = await supabase
@@ -570,7 +578,7 @@ export const updateJournals = async (
   is_verified: string,
   id: number
 ) => {
-  const supabase = createServerComponentClient({ cookies });
+  const supabase = await createServerComponentClient();
 
   if (is_verified.toLowerCase() == "pending") {
     const { error } = await supabase
@@ -610,7 +618,7 @@ export const updatePatents = async (
   is_verified: string,
   id: number
 ) => {
-  const supabase = createServerComponentClient({ cookies });
+  const supabase = await createServerComponentClient();
 
   if (is_verified.toLowerCase() == "pending") {
     const { error } = await supabase
@@ -649,7 +657,7 @@ export const updateWorkshops = async (
   is_verified: string,
   id: number
 ) => {
-  const supabase = createServerComponentClient({ cookies });
+  const supabase = await createServerComponentClient();
 
   if (is_verified.toLowerCase() == "pending") {
     const { error } = await supabase
@@ -686,8 +694,7 @@ export async function conferenceQuery(
   filterByVerified: null | boolean = null,
   verified: null | string = "PENDING"
 ) {
-  const cookieStore = cookies();
-  const supabase = createServerComponentClient({ cookies: () => cookieStore });
+    const supabase = await createServerComponentClient();
 
   if (filterByDateRange) {
     const { data: conferences } = await supabase
@@ -733,8 +740,7 @@ export async function fdpQuery(
   filterByVerified: null | boolean = null,
   verified: null | string = "PENDING"
 ) {
-  const cookieStore = cookies();
-  const supabase = createServerComponentClient({ cookies: () => cookieStore });
+    const supabase = await createServerComponentClient();
 
   if (filterByDateRange) {
     const { data: fdp_workshop_refresher_courses } = await supabase
@@ -799,8 +805,7 @@ export async function journalQuery(
   filterByVerified: null | boolean = null,
   verified: null | string = "PENDING"
 ) {
-  const cookieStore = cookies();
-  const supabase = createServerComponentClient({ cookies: () => cookieStore });
+    const supabase = await createServerComponentClient();
 
   if (filterByDateRange) {
     const { data: journals } = await supabase
@@ -863,8 +868,7 @@ export async function patentsQuery(
   filterByVerified: null | boolean = null,
   verified: null | string = "PENDING"
 ) {
-  const cookieStore = cookies();
-  const supabase = createServerComponentClient({ cookies: () => cookieStore });
+    const supabase = await createServerComponentClient();
 
   if (filterByDateRange) {
     const { data: patents } = await supabase
@@ -933,8 +937,7 @@ export async function patentsQuery(
 }
 
 export const approveEntry = async (data: any) => {
-  const cookieStore = cookies();
-  const supabase = createServerComponentClient({ cookies: () => cookieStore });
+    const supabase = await createServerComponentClient();
   if (data.entry_type === "Journal") {
     const { error } = await supabase
       .from("journal_publications")
@@ -962,8 +965,7 @@ export const approveEntry = async (data: any) => {
 };
 
 export const rejectEntry = async (data: any) => {
-  const cookieStore = cookies();
-  const supabase = createServerComponentClient({ cookies: () => cookieStore });
+    const supabase = await createServerComponentClient();
   if (data.entry_type === "Journal") {
     const { error } = await supabase
       .from("journal_publications")
@@ -991,7 +993,7 @@ export const rejectEntry = async (data: any) => {
 };
 
 export const fetchRole = async (email: string) => {
-  const supabase = createServerComponentClient({ cookies });
+  const supabase = await createServerComponentClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();
@@ -1006,7 +1008,7 @@ export const fetchRole = async (email: string) => {
 };
 
 export const getMilestoneNumbers = async () => {
-  const supabase = createServerComponentClient({ cookies });
+  const supabase = await createServerComponentClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();
@@ -1061,7 +1063,7 @@ export const getMilestoneNumbers = async () => {
 };
 
 async function uploadFile(path: string, file: File): Promise<string> {
-  const supabase = createClientComponentClient();
+  const supabase = await createServerComponentClient();
   const { error } = await supabase.storage
     .from("staff-media")
     .upload(path, file, { upsert: true, cacheControl: "3600" });
@@ -1137,7 +1139,7 @@ export const uploadProfilePicture = async (
     }`;
 
     //check for existing files of the same name and delete them
-    const supabase = createClientComponentClient();
+    const supabase = await createServerComponentClient();
     const { data: existingFiles, error: e1 } = await supabase.storage
       .from("staff-media")
       .list("profilePictures", {
@@ -1171,7 +1173,7 @@ export const uploadProfilePicture = async (
 };
 
 // export const fullDownload = async (filterState: any) => {
-//   const supabase = createClientComponentClient();
+//   const supabase = await createServerComponentClient();
 //   let start_date, end_date;
 //   if (typeof filterState.startDate == "undefined") {
 //     start_date = "2001-01-01";

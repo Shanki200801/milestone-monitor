@@ -3,7 +3,7 @@ import "../../globals.css";
 import NavOne from "./NavOne";
 import NavTwo from "@/components/nav/NavTwo";
 import { fetchRole } from "../../api/dbfunctions";
-import { createServerComponentClient } from "@supabase/auth-helpers-nextjs";
+import { createServerComponentClient } from "@/lib/supabase/server";
 import { cookies } from "next/headers";
 
 const RootLayout= async({
@@ -12,7 +12,7 @@ const RootLayout= async({
   children: React.ReactNode;
 }) => {
 
-  const supabase = createServerComponentClient({ cookies });
+  const supabase = await createServerComponentClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();

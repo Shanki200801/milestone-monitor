@@ -4,7 +4,7 @@ import logoImg from "../../public/logo.webp";
 import sjuLogo from "../../public/sju-logo.webp";
 import { Poppins } from "next/font/google";
 import Navbar from "@/components/nav/Navbar";
-import { createServerComponentClient } from "@supabase/auth-helpers-nextjs";
+import { createServerComponentClient } from "@/lib/supabase/server";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { fetchRole } from "../api/dbfunctions";
@@ -27,7 +27,7 @@ const RootLayout = async ({
   children: React.ReactNode;
 }) => {
 
-  const supabase = createServerComponentClient({ cookies });
+  const supabase = await createServerComponentClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();

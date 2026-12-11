@@ -1,4 +1,4 @@
-import { createServerComponentClient } from "@supabase/auth-helpers-nextjs";
+import { createServerComponentClient } from "@/lib/supabase/server";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import AddStaff from "./AddStaff";
@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 }
 
 const AddStaffContainer = async () => {
-  const supabase = createServerComponentClient({ cookies });
+  const supabase = await createServerComponentClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();

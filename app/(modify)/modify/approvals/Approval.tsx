@@ -14,8 +14,7 @@ import {
   Label,
   Modal,
   Table,
-  TextInput,
-} from "flowbite-react";
+  TextInput, ModalBody, ModalFooter, ModalHeader, TableBody, TableCell, TableHead, TableHeadCell, TableRow } from "flowbite-react";
 import { approveEntry, rejectEntry } from "@/app/api/dbfunctions";
 import { Urbanist } from "next/font/google";
 
@@ -75,34 +74,34 @@ const Approval = ({
       <div className="w-full bg-white py-5 px-6">
         <div className={`bg-[#cbfef8] py-5 px-6 rounded`}>
           <Table className={`${bodyText.className} text-black `} hoverable>
-            <Table.Head className={``}>
-              <Table.HeadCell className={`bg-[#60fbdf]`}>
+            <TableHead className={``}>
+              <TableHeadCell className={`bg-[#60fbdf]`}>
                 Time Stamp
-              </Table.HeadCell>
-              <Table.HeadCell className={`bg-[#60fbdf]`}>
+              </TableHeadCell>
+              <TableHeadCell className={`bg-[#60fbdf]`}>
                 Category
-              </Table.HeadCell>
-              <Table.HeadCell className={`bg-[#60fbdf]`}>
+              </TableHeadCell>
+              <TableHeadCell className={`bg-[#60fbdf]`}>
                 Faculty ID
-              </Table.HeadCell>
-              <Table.HeadCell className={`bg-[#60fbdf]`}>Title</Table.HeadCell>
-              <Table.HeadCell className={`bg-[#60fbdf] text-center`}>
+              </TableHeadCell>
+              <TableHeadCell className={`bg-[#60fbdf]`}>Title</TableHeadCell>
+              <TableHeadCell className={`bg-[#60fbdf] text-center`}>
                 Actions
-              </Table.HeadCell>
-            </Table.Head>
-            <Table.Body className="divide-y">
+              </TableHeadCell>
+            </TableHead>
+            <TableBody className="divide-y">
               {outer_display_object.map((item, index) => (
-                <Table.Row className="bg-[#29b7a6]" key={index}>
-                  <Table.Cell>{item.created_at?.substring(0, 10)}</Table.Cell>
-                  <Table.Cell>{item.entry_type}</Table.Cell>
-                  <Table.Cell>{item.faculty_id}</Table.Cell>
-                  <Table.Cell>{item.title}</Table.Cell>
-                  <Table.Cell className={`text-center`}>
+                <TableRow className="bg-[#29b7a6]" key={index}>
+                  <TableCell>{item.created_at?.substring(0, 10)}</TableCell>
+                  <TableCell>{item.entry_type}</TableCell>
+                  <TableCell>{item.faculty_id}</TableCell>
+                  <TableCell>{item.title}</TableCell>
+                  <TableCell className={`text-center`}>
                     <ViewModal data={item} />
-                  </Table.Cell>
-                </Table.Row>
+                  </TableCell>
+                </TableRow>
               ))}
-            </Table.Body>
+            </TableBody>
           </Table>
         </div>
       </div>
@@ -163,14 +162,14 @@ const ViewModal = ({
         onClose={() => props.setOpenModal(undefined)}
         className={`${bodyText.className}`}
       >
-        <Modal.Header>Verify the details</Modal.Header>
-        <Modal.Body>
+        <ModalHeader>Verify the details</ModalHeader>
+        <ModalBody>
           {data.entry_type === "Conference" && <ConferenceModal {...data} />}
           {data.entry_type === "Journal" && <JournalModal {...data} />}
           {data.entry_type === "Patent" && <PatentModal {...data} />}
           {data.entry_type === "Workshop" && <WorkshopModal {...data} />}
-        </Modal.Body>
-        <Modal.Footer>
+        </ModalBody>
+        <ModalFooter>
           {/* checkbox to confirm */}
           <div className="flex flex-col w-full">
             <div className="flex items-center mb-4">
@@ -203,7 +202,7 @@ const ViewModal = ({
               </button>
             </div>
           </div>
-        </Modal.Footer>
+        </ModalFooter>
       </Modal>
     </>
   );

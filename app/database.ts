@@ -1,6 +1,6 @@
 'use server'
 
-import { createClientComponentClient } from '@supabase/auth-helpers-nextjs'
+import { createClientComponentClient } from "@/lib/supabase/client";
 import { useEffect, useState } from 'react'
 //fetch items
 export async function getAllStaff(){

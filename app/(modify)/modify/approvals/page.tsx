@@ -1,5 +1,5 @@
 import React from "react";
-import { createServerComponentClient } from "@supabase/auth-helpers-nextjs";
+import { createServerComponentClient } from "@/lib/supabase/server";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import Approval from "./Approval";
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 }
 
 const page = async () => {
-  const supabase = createServerComponentClient({ cookies });
+  const supabase = await createServerComponentClient();
   let userData;
 
   const {

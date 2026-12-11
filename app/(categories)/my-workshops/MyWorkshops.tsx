@@ -11,7 +11,7 @@ import {
 import CategoryHeader from "@/components/categories/CategoryHeader";
 import AddNewSec from "@/components/categories/AddNewSec";
 import NoData from "@/components/categories/NoData";
-import { Button, FileInput, Label, Modal, TextInput } from "flowbite-react";
+import { Button, FileInput, Label, Modal, TextInput, ModalBody, ModalHeader } from "flowbite-react";
 
 const tableFont = Montserrat({ weight: "400", subsets: ["latin"] });
 const tableBodyFont = Inter({ weight: "400", subsets: ["latin"] });
@@ -147,8 +147,8 @@ const AddWorkshopModal = ({ facultyData }: { facultyData: any }) => {
         onClose={() => propsModal.setOpenModal(undefined)}
         className={`${tableFont.className}`}
       >
-        <Modal.Header />
-        <Modal.Body>
+        <ModalHeader />
+        <ModalBody>
           <div className="space-y-6">
             <h3 className="text-xl font-medium text-gray-900 dark:text-white text-center">
               Add new workshop
@@ -156,7 +156,7 @@ const AddWorkshopModal = ({ facultyData }: { facultyData: any }) => {
 
             <div>
               <div className="mb-2 block">
-                <Label value="Faculty ID" />
+                <Label>Faculty ID</Label>
               </div>
               <TextInput
                 type="text"
@@ -170,7 +170,7 @@ const AddWorkshopModal = ({ facultyData }: { facultyData: any }) => {
 
             <div>
               <div className="mb-2 block">
-                <Label value="Title" />
+                <Label>Title</Label>
               </div>
               <TextInput
                 type="text"
@@ -182,7 +182,7 @@ const AddWorkshopModal = ({ facultyData }: { facultyData: any }) => {
 
             <div>
               <div className="mb-2 block">
-                <Label value="Workshop Date" />
+                <Label>Workshop Date</Label>
               </div>
               <TextInput
                 type="date"
@@ -194,7 +194,7 @@ const AddWorkshopModal = ({ facultyData }: { facultyData: any }) => {
 
             <div>
               <div className="mb-2 block">
-                <Label value="Workshop Type" />
+                <Label>Workshop Type</Label>
               </div>
               <TextInput
                 type="text"
@@ -206,7 +206,7 @@ const AddWorkshopModal = ({ facultyData }: { facultyData: any }) => {
 
             <div>
               <div className="mb-2 block">
-                <Label value="Number of Days" />
+                <Label>Number of Days</Label>
               </div>
               <TextInput
                 type="number"
@@ -218,7 +218,7 @@ const AddWorkshopModal = ({ facultyData }: { facultyData: any }) => {
 
             <div>
               <div className="mb-2 block">
-                <Label value="Select if you held or attended the workshop" />
+                <Label>Select if you held or attended the workshop</Label>
               </div>
               <input
                 type="radio"
@@ -243,7 +243,7 @@ const AddWorkshopModal = ({ facultyData }: { facultyData: any }) => {
             {heldOrAttended === "Attended" && (
               <div>
                 <div className="mb-2 block">
-                  <Label value="Workshop organized by" />
+                  <Label>Workshop organized by</Label>
                 </div>
                 <TextInput
                   type="text"
@@ -256,7 +256,7 @@ const AddWorkshopModal = ({ facultyData }: { facultyData: any }) => {
 
             <div>
               <div className="mb-2 block">
-                <Label value="Certificate (pdf)" />
+                <Label>Certificate (pdf)</Label>
               </div>
               <input
                 onChange={handleFileChange}
@@ -271,7 +271,7 @@ const AddWorkshopModal = ({ facultyData }: { facultyData: any }) => {
               <Button onClick={handleAddWorkshops}>Add Workshop</Button>
             </div>
           </div>
-        </Modal.Body>
+        </ModalBody>
       </Modal>
     </>
   );
@@ -323,15 +323,15 @@ const FormElements = (props: any) => {
         onClose={() => propsModal.setOpenModal(undefined)}
         className={`${tableFont.className}`}
       >
-        <Modal.Header />
-        <Modal.Body>
+        <ModalHeader />
+        <ModalBody>
           <div className="space-y-6">
             <h3 className="text-xl font-medium text-gray-900 dark:text-white text-center">
               Edit submission
             </h3>
             <div>
               <div className="mb-2 block">
-                <Label htmlFor="paper_title" value="Title" />
+                <Label htmlFor="paper_title">Title</Label>
               </div>
               <TextInput
                 id="paper_title"
@@ -343,7 +343,7 @@ const FormElements = (props: any) => {
             </div>
             <div>
               <div className="mb-2 block">
-                <Label htmlFor="conf_date" value="Date" />
+                <Label htmlFor="conf_date">Date</Label>
               </div>
               <TextInput
                 id="conf_date"
@@ -355,7 +355,7 @@ const FormElements = (props: any) => {
             </div>
             <div>
               <div className="mb-2 block">
-                <Label htmlFor="conf_type" value="Workshop Type" />
+                <Label htmlFor="conf_type">Workshop Type</Label>
               </div>
               <TextInput
                 id="conf_type"
@@ -367,7 +367,7 @@ const FormElements = (props: any) => {
             </div>
             <div>
               <div className="mb-2 block">
-                <Label value="Number of days" />
+                <Label>Number of days</Label>
               </div>
               <TextInput
                 type="text"
@@ -380,7 +380,7 @@ const FormElements = (props: any) => {
               <Button onClick={handleAddWorkshops}>Update</Button>
             </div>
           </div>
-        </Modal.Body>
+        </ModalBody>
       </Modal>
     </>
   );

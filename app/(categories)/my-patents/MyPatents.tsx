@@ -10,7 +10,7 @@ import {
 import CategoryHeader from "@/components/categories/CategoryHeader";
 import AddNewSec from "@/components/categories/AddNewSec";
 import NoData from "@/components/categories/NoData";
-import { Button, Label, Modal, TextInput } from "flowbite-react";
+import { Button, Label, Modal, TextInput, ModalBody, ModalHeader } from "flowbite-react";
 
 const tableFont = Urbanist({ weight: "400", subsets: ["latin"] });
 const tableBodyFont = Inter({ weight: "400", subsets: ["latin"] });
@@ -163,8 +163,8 @@ const AddPatentModal = ({ facultyData }: { facultyData: any }) => {
         onClose={() => propsModal.setOpenModal(undefined)}
         className={`${tableFont.className}`}
       >
-        <Modal.Header />
-        <Modal.Body>
+        <ModalHeader />
+        <ModalBody>
           <div className="space-y-6">
             <h3 className="text-xl font-medium text-gray-900 dark:text-white text-center">
               Add new patent
@@ -172,7 +172,7 @@ const AddPatentModal = ({ facultyData }: { facultyData: any }) => {
 
             <div>
               <div className="mb-2 block">
-                <Label value="Faculty ID" />
+                <Label>Faculty ID</Label>
               </div>
               <TextInput
                 type="text"
@@ -186,7 +186,7 @@ const AddPatentModal = ({ facultyData }: { facultyData: any }) => {
 
             <div>
               <div className="mb-2 block">
-                <Label value="Patent Name" />
+                <Label>Patent Name</Label>
               </div>
               <TextInput
                 type="text"
@@ -198,7 +198,7 @@ const AddPatentModal = ({ facultyData }: { facultyData: any }) => {
 
             <div>
               <div className="mb-2 block">
-                <Label value="Patent Date" />
+                <Label>Patent Date</Label>
               </div>
               <TextInput
                 type="date"
@@ -210,7 +210,7 @@ const AddPatentModal = ({ facultyData }: { facultyData: any }) => {
 
             <div>
               <div className="mb-2 block">
-                <Label value="Patent Type" />
+                <Label>Patent Type</Label>
               </div>
               <TextInput
                 type="text"
@@ -221,7 +221,7 @@ const AddPatentModal = ({ facultyData }: { facultyData: any }) => {
             </div>
             <div>
               <div className="mb-2 block">
-                <Label value="Application Number" />
+                <Label>Application Number</Label>
               </div>
               <TextInput
                 type="text"
@@ -233,7 +233,7 @@ const AddPatentModal = ({ facultyData }: { facultyData: any }) => {
 
             <div>
               <div className="mb-2 block">
-                <Label value="Status" />
+                <Label>Status</Label>
               </div>
               <TextInput
                 type="text"
@@ -245,7 +245,7 @@ const AddPatentModal = ({ facultyData }: { facultyData: any }) => {
 
             <div>
               <div className="mb-2 block">
-                <Label value="Patent Link" />
+                <Label>Patent Link</Label>
               </div>
               <TextInput
                 type="text"
@@ -257,7 +257,7 @@ const AddPatentModal = ({ facultyData }: { facultyData: any }) => {
 
             <div>
               <div className="mb-2 block">
-                <Label value="Patent Image" />
+                <Label>Patent Image</Label>
               </div>
               <TextInput
                 type="file"
@@ -271,7 +271,7 @@ const AddPatentModal = ({ facultyData }: { facultyData: any }) => {
               <Button onClick={handleAddPatents}>Add Patent</Button>
             </div>
           </div>
-        </Modal.Body>
+        </ModalBody>
       </Modal>
     </>
   );
@@ -325,15 +325,15 @@ const FormElements = (props: any) => {
         onClose={() => propsModal.setOpenModal(undefined)}
         className={`${tableFont.className}`}
       >
-        <Modal.Header />
-        <Modal.Body>
+        <ModalHeader />
+        <ModalBody>
           <div className="space-y-6">
             <h3 className="text-xl font-medium text-gray-900 dark:text-white text-center">
               Edit submission
             </h3>
             <div>
               <div className="mb-2 block">
-                <Label value="Patent Name" />
+                <Label>Patent Name</Label>
               </div>
               <TextInput
                 type="text"
@@ -344,7 +344,7 @@ const FormElements = (props: any) => {
             </div>
             <div>
               <div className="mb-2 block">
-                <Label value="Patent Type" />
+                <Label>Patent Type</Label>
               </div>
               <TextInput
                 type="text"
@@ -355,7 +355,7 @@ const FormElements = (props: any) => {
             </div>
             <div>
               <div className="mb-2 block">
-                <Label value="Application Number" />
+                <Label>Application Number</Label>
               </div>
               <TextInput
                 type="text"
@@ -366,7 +366,7 @@ const FormElements = (props: any) => {
             </div>
             <div>
               <div className="mb-2 block">
-                <Label value="Status" />
+                <Label>Status</Label>
               </div>
               <TextInput
                 type="text"
@@ -377,7 +377,7 @@ const FormElements = (props: any) => {
             </div>
             <div>
               <div className="mb-2 block">
-                <Label value="Patent Link" />
+                <Label>Patent Link</Label>
               </div>
               <TextInput
                 type="text"
@@ -388,7 +388,7 @@ const FormElements = (props: any) => {
             </div>
             <div>
               <div className="mb-2 block">
-                <Label value="Patent Date" />
+                <Label>Patent Date</Label>
               </div>
               <TextInput
                 type="date"
@@ -401,7 +401,7 @@ const FormElements = (props: any) => {
               <Button onClick={handlePatentUpdate}>Update</Button>
             </div>
           </div>
-        </Modal.Body>
+        </ModalBody>
       </Modal>
     </>
   );
