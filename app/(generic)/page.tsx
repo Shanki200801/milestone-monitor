@@ -1,4 +1,4 @@
-import { createServerComponentClient } from "@supabase/auth-helpers-nextjs";
+import { createServerComponentClient } from "@/lib/supabase/server";
 import { cookies } from "next/headers";
 import { Montserrat } from "next/font/google";
 import Account from "@/components/dashboard/Account";
@@ -49,7 +49,7 @@ const examples = [
 ];
 
 export default async function Index() {
-  const supabase = createServerComponentClient({ cookies });
+  const supabase = await createServerComponentClient();
   let hodBool =true
   let editorBool = true;
   let userData, imageJpg, imagePng;

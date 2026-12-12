@@ -3,7 +3,7 @@
 import Image from "next/image";
 import logoImg from "../../public/logo.webp";
 import { Montserrat, Urbanist, Courgette } from "next/font/google";
-import { createClientComponentClient } from "@supabase/auth-helpers-nextjs";
+import { createClientComponentClient } from "@/lib/supabase/client";
 import { usePathname, useRouter } from "next/navigation";
 
 const bodyText = Montserrat({

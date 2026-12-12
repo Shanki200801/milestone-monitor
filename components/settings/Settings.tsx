@@ -16,8 +16,7 @@ import {
   TextInput,
   Checkbox,
   Label,
-  Button,
-} from "flowbite-react";
+  Button, ModalBody, ModalHeader } from "flowbite-react";
 
 type Settings = {
   [key: string]: string;
@@ -224,9 +223,7 @@ export default function Settings() {
         <div className="w-full py-3 px-4 border border-transparent rounded-full bg-teal-700/40 flex flex-row gap-2 items-center justify-between hover:shadow-lg hover:shadow-teal-600/80">
           <Label
             htmlFor="file"
-            value="Change Profile Picture:"
-            className="text-teal-950 font-bold text-md tracking-wide"
-          />
+            className="text-teal-950 font-bold text-md tracking-wide">Change Profile Picture:</Label>
 
           <input
             type="file"
@@ -278,15 +275,15 @@ export default function Settings() {
             popup
             onClose={() => props.setOpenModal(undefined)}
           >
-            <Modal.Header />
-            <Modal.Body>
+            <ModalHeader />
+            <ModalBody>
               <div className="space-y-6">
                 <h3 className="text-xl font-medium text-gray-900 dark:text-white">
                   Update Password
                 </h3>
                 <div>
                   <div className="mb-2 block">
-                    <Label value="New password" />
+                    <Label>New password</Label>
                   </div>
                   <TextInput
                     id="newPassword"
@@ -299,7 +296,7 @@ export default function Settings() {
                 </div>
                 <div>
                   <div className="mb-2 block">
-                    <Label value="Re-enter New Password" />
+                    <Label>Re-enter New Password</Label>
                   </div>
                   <TextInput
                     id="verifyNewPassword"
@@ -315,7 +312,7 @@ export default function Settings() {
                   <Button onClick={handlePwChange}>Confirm Reset</Button>
                 </div>
               </div>
-            </Modal.Body>
+            </ModalBody>
           </Modal>
         </div>
       </div>

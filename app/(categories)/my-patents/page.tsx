@@ -1,7 +1,7 @@
 import React from "react";
 import { unauthenticatedRedirector } from "@/lib/unauthRedirect";
 
-import { createServerComponentClient } from "@supabase/auth-helpers-nextjs";
+import { createServerComponentClient } from "@/lib/supabase/server";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { MyPatents } from "./MyPatents";
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 }
 
 const PagePatent = async () => {
-  const supabase = createServerComponentClient({ cookies });
+  const supabase = await createServerComponentClient();
 
   const {
     data: { user },

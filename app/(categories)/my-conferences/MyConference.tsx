@@ -10,7 +10,7 @@ import {
 import CategoryHeader from "@/components/categories/CategoryHeader";
 import AddNewSec from "@/components/categories/AddNewSec";
 import NoData from "@/components/categories/NoData";
-import { Button, Checkbox, Label, Modal, TextInput } from "flowbite-react";
+import { Button, Checkbox, Label, Modal, TextInput, ModalBody, ModalHeader } from "flowbite-react";
 import { useRouter } from "next/navigation";
 
 const tableFont = Urbanist({ weight: "400", subsets: ["latin"] });
@@ -159,8 +159,8 @@ const AddConferenceModal = (props: any) => {
         onClose={() => propsModal.setOpenModal(undefined)}
         className={`${tableFont.className}`}
       >
-        <Modal.Header />
-        <Modal.Body>
+        <ModalHeader />
+        <ModalBody>
           <div className="space-y-6">
             <h3 className="text-xl font-medium text-gray-900 dark:text-white text-center">
               Add new conference
@@ -168,7 +168,7 @@ const AddConferenceModal = (props: any) => {
 
             <div>
               <div className="mb-2 block">
-                <Label value="Faculty ID" />
+                <Label>Faculty ID</Label>
               </div>
               <TextInput
                 type="text"
@@ -182,7 +182,7 @@ const AddConferenceModal = (props: any) => {
 
             <div>
               <div className="mb-2 block">
-                <Label value="Paper Title" />
+                <Label>Paper Title</Label>
               </div>
               <TextInput
                 type="text"
@@ -194,7 +194,7 @@ const AddConferenceModal = (props: any) => {
 
             <div>
               <div className="mb-2 block">
-                <Label value="Conference Name" />
+                <Label>Conference Name</Label>
               </div>
               <TextInput
                 type="text"
@@ -206,7 +206,7 @@ const AddConferenceModal = (props: any) => {
 
             <div>
               <div className="mb-2 block">
-                <Label value="Conference Date" />
+                <Label>Conference Date</Label>
               </div>
               <TextInput
                 type="date"
@@ -218,7 +218,7 @@ const AddConferenceModal = (props: any) => {
 
             <div>
               <div className="mb-2 block">
-                <Label value="Conference Type" />
+                <Label>Conference Type</Label>
               </div>
               <TextInput
                 type="text"
@@ -230,7 +230,7 @@ const AddConferenceModal = (props: any) => {
 
             <div>
               <div className="mb-2 block">
-                <Label value="Published as proceedings" />
+                <Label>Published as proceedings</Label>
               </div>
               <input
                 type="checkbox"
@@ -242,7 +242,7 @@ const AddConferenceModal = (props: any) => {
             {proceedings == true && (
               <div>
                 <div className="mb-2 block">
-                  <Label value="Proceedings Front Page" />
+                  <Label>Proceedings Front Page</Label>
                 </div>
                 <TextInput
                   type="text"
@@ -255,7 +255,7 @@ const AddConferenceModal = (props: any) => {
 
             <div>
               <div className="mb-2 block">
-                <Label value="Conference Certificate" />
+                <Label>Conference Certificate</Label>
               </div>
               <TextInput
                 type="file"
@@ -269,7 +269,7 @@ const AddConferenceModal = (props: any) => {
               <Button onClick={handleAddConference}>Add Conference</Button>
             </div>
           </div>
-        </Modal.Body>
+        </ModalBody>
       </Modal>
     </>
   );
@@ -326,15 +326,15 @@ const FormElements = (props: any) => {
         onClose={() => propsModal.setOpenModal(undefined)}
         className={`${tableFont.className}`}
       >
-        <Modal.Header />
-        <Modal.Body>
+        <ModalHeader />
+        <ModalBody>
           <div className="space-y-6">
             <h3 className="text-xl font-medium text-gray-900 dark:text-white text-center">
               Edit submission
             </h3>
             <div>
               <div className="mb-2 block">
-                <Label htmlFor="paper_title" value="Paper Title" />
+                <Label htmlFor="paper_title">Paper Title</Label>
               </div>
               <TextInput
                 id="paper_title"
@@ -346,7 +346,7 @@ const FormElements = (props: any) => {
             </div>
             <div>
               <div className="mb-2 block">
-                <Label htmlFor="conf_name" value="Conference Name" />
+                <Label htmlFor="conf_name">Conference Name</Label>
               </div>
               <TextInput
                 id="conf_name"
@@ -358,7 +358,7 @@ const FormElements = (props: any) => {
             </div>
             <div>
               <div className="mb-2 block">
-                <Label htmlFor="conf_date" value="Conference Date" />
+                <Label htmlFor="conf_date">Conference Date</Label>
               </div>
               <TextInput
                 id="conf_date"
@@ -370,7 +370,7 @@ const FormElements = (props: any) => {
             </div>
             <div>
               <div className="mb-2 block">
-                <Label htmlFor="conf_type" value="Conference Type" />
+                <Label htmlFor="conf_type">Conference Type</Label>
               </div>
               <TextInput
                 id="conf_type"
@@ -382,7 +382,7 @@ const FormElements = (props: any) => {
             </div>
             <div>
               <div className="mb-2 block">
-                <Label value="Published as proceedings" />
+                <Label>Published as proceedings</Label>
               </div>
               <input
                 type="checkbox"
@@ -393,7 +393,7 @@ const FormElements = (props: any) => {
             </div>
             <div>
               <div className="mb-2 block">
-                <Label htmlFor="cert" value="Certificate" />
+                <Label htmlFor="cert">Certificate</Label>
               </div>
               <TextInput
                 id="cert"
@@ -405,7 +405,7 @@ const FormElements = (props: any) => {
             </div>
             <div>
               <div className="mb-2 block">
-                <Label htmlFor="proceeding_fp" value="Proceeding Front Page" />
+                <Label htmlFor="proceeding_fp">Proceeding Front Page</Label>
               </div>
               <TextInput
                 id="proceeding_fp"
@@ -419,7 +419,7 @@ const FormElements = (props: any) => {
               <Button onClick={handleConfUpdate}>Update</Button>
             </div>
           </div>
-        </Modal.Body>
+        </ModalBody>
       </Modal>
     </>
   );

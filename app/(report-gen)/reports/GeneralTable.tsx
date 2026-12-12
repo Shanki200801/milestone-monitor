@@ -28,11 +28,7 @@ const GeneralTable = ({ data, staffDetails }:any) => {
   );
 };
 
-const DisplayTable = (props: any, staffDetails: any) => {
-  console.log("props", props);
-  staffDetails = props.staffDetails;
-  props = props.props;
-
+const DisplayTable = ({ props, staffDetails }: { props: any; staffDetails: any }) => {
   const getfacultyname = (id: string) => {
     const faculty = staffDetails.find((f: any) => f.faculty_id == id);
     return faculty ? faculty.faculty_name : "";

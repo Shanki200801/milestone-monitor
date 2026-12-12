@@ -1,6 +1,6 @@
 'use client'
 
-import { createClientComponentClient } from '@supabase/auth-helpers-nextjs'
+import { createClientComponentClient } from "@/lib/supabase/client";
 import { useRouter } from 'next/navigation'
 
 export default function LogoutButton() {
