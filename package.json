@@ -42,5 +42,8 @@
   "overrides": {
     "deepmerge-ts": "^8.0.0"
   },
-  "name": "milestone-monitor"
+  "name": "milestone-monitor",
+  "engines": {
+    "node": ">=20.9"
+  }
 }
